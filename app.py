@@ -1,23 +1,23 @@
-# pip install flask gunicorn pickle-mixin scikit-learn
 from flask import Flask, request, jsonify, send_from_directory
 import pickle
 import numpy as np
 import os
 
-# model = pickle.load(open("./Model/hypertension_model.pkl","rb"))
-# # Cargar el modelo desde el archivo
-# with open(model, 'rb') as file:
-#     model = pickle.load(file)
-with open("./Model/hypertension_model.pkl", "rb") as file:
+# Ruta al archivo del modelo entrenado
+model_file = 'D:/PrediHipertension_training_data/model/hipertension_model.pkl'
+
+# Cargar el modelo desde el archivo
+with open(model_file, 'rb') as file:
     model = pickle.load(file)
-    
+
 # Inicializar la aplicación Flask
 app = Flask(__name__)
 
 # Ruta para servir el icono favicon.ico desde el directorio assets
 @app.route('/favicon.ico')
 def favicon():
-    return send_from_directory(os.path.join(app.root_path, 'assets'), 'favicon.ico', mimetype='image/vnd.microsoft.icon')
+    return send_from_directory(os.path.join(app.root_path, 'assets'), 
+                               'favicon.ico', mimetype='image/vnd.microsoft.icon')
 
 # Ruta de inicio
 @app.route('/')
@@ -47,7 +47,10 @@ def predict():
         HeartAttack = request.args.get('HeartAttack')
         
         # Convertir los datos a un formato adecuado para la predicción
-        input_query = np.array([[Age, Sex, Education, BMI, MentHlth, Fruits, Veggies, Salt, Smoker, Alcohol, CompulAlc, PhysActivity, HighChol, Diabetes, HeartAttack]])
+        input_query = np.array([[Age, Sex, Education, BMI, MentHlth, 
+                                 Fruits, Veggies, Salt, Smoker, 
+                                 Alcohol, CompulAlc, PhysActivity, 
+                                 HighChol, Diabetes, HeartAttack]])
         
         # Realizar la predicción
         result = model.predict(input_query)[0]
@@ -73,8 +76,10 @@ def predict():
         HeartAttack = request.form.get('HeartAttack')
         
         # Convertir los datos a un formato adecuado para la predicción
-        input_query = np.array([[Age, Sex, Education, BMI, MentHlth, Fruits, Veggies, Salt, Smoker, Alcohol, CompulAlc, PhysActivity, HighChol, Diabetes, HeartAttack]])
-
+        input_query = np.array([[Age, Sex, Education, BMI, MentHlth, 
+                                 Fruits, Veggies, Salt, Smoker, 
+                                 Alcohol, CompulAlc, PhysActivity, 
+                                 HighChol, Diabetes, HeartAttack]])
         # Realizar la predicción
         result = model.predict(input_query)[0]
         
